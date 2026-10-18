@@ -5,8 +5,8 @@ best mean margin. Same samples for take and pass (common random numbers).
 Rollouts: opponents drawn per sample from A5/A4/A6; A8 itself plays `extort` (milks own run cards).
 Whether milking pays is decided by the samples: opponents take the card back when card - pot is low.
 A9 (Pluribus-like): same search, but blueprint = A6 CFR average strategy for itself, and each
-opponent plays one of k blueprint variants (plain, biased to take, biased to pass), so the
-search does not trust a single opponent model."""
+opponent plays one of k blueprint variants (plain, biased to take, biased to pass) or A5,
+so the search does not trust a single opponent model."""
 import random
 
 from cfr import average, cfr_agent, payoffs
@@ -100,7 +100,9 @@ def mc_agent(view, legal):
 def search_agent(view, legal):
     if legal == ["take"]:
         return "take", "obbligato: 0 gettoni"
-    return decide(search(view, VARIANTS[0], VARIANTS))
+    from agents import heuristic
+    # A5 joins the variants: held-out check vs PPO +4.6 -> +7.7, vs MC +11.3 -> +9.5 (noise +-3)
+    return decide(search(view, VARIANTS[0], VARIANTS + (heuristic,)))
 
 
 if __name__ == "__main__":

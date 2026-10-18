@@ -35,7 +35,7 @@ The log shows each move with the agent's short rationale.
 | `CFR` | A6 | Monte Carlo CFR+ by self-play, mixed strategy (`output/a6_cfr.json`) | none |
 | `PPO` | A7 | PPO (gymnasium + stable-baselines3) vs mixed zero-token opponents (`output/a7_ppo.zip`), needs `.venv` | none |
 | `MC` | A8 | none: Monte Carlo determinization (samples unseen cards, rollouts vs A5/A4/A6 opponents) at every move | none |
-| `Ricerca` | A9 | none: Pluribus-like search, A6 blueprint for itself, opponents as blueprint variants (plain / biased to take / to pass) | none |
+| `Ricerca` | A9 | none: Pluribus-like search, A6 blueprint for itself, opponents as blueprint variants (plain / biased to take / to pass) or A5 | none |
 | `Euristica` | A5 | fixed rule: take if net cost is low | none |
 | `Casuale` | - | random baseline | none |
 

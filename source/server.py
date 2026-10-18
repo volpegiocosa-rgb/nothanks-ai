@@ -9,6 +9,30 @@ from game import Game
 PORT = 8765
 INDEX = Path(__file__).with_name("index.html")
 
+# Agent card shown in the UI: tokens = calls the LLM (spends subscription tokens) while playing.
+INFO = {
+    "Regolamento": (True, "LLM (Sonnet) che conosce solo il regolamento.", "LLM (Sonnet) that knows only the rules."),
+    "Esperto": (True, "LLM (Sonnet) con regolamento e strategia esperta.", "LLM (Sonnet) with the rules and expert strategy."),
+    "Rinforzo": (True, "LLM (Opus) con valori Q da self-play e lezioni apprese dai risultati; impara a fine round.",
+                 "LLM (Opus) with self-play Q-values and lessons learned from results; learns after each round."),
+    "RL": (False, "Q-learning in self-play, tabella di valori salvata.", "Self-play Q-learning, saved value table."),
+    "CFR": (False, "Counterfactual regret in self-play; gioca una strategia mista (prende con una certa probabilità).",
+            "Self-play counterfactual regret; plays a mixed strategy (takes with some probability)."),
+    "PPO": (False, "Rete neurale addestrata con PPO contro avversari misti.", "Neural net trained with PPO against mixed opponents."),
+    "MC": (False, "Simula il round con carte non viste a caso e sceglie l'azione migliore; nessun addestramento.",
+           "Simulates the round with random unseen cards and picks the best action; no training."),
+    "Ricerca": (False, "Stile Pluribus: strategia CFR di base più ricerca Monte Carlo contro avversari variabili.",
+                "Pluribus-style: CFR base strategy plus Monte Carlo search against varied opponents."),
+    "Euristica": (False, "Regole fisse: prende se il costo netto della carta è basso.", "Fixed rules: takes if the card's net cost is low."),
+    "Casuale": (False, "Sceglie a caso tra le mosse legali.", "Picks randomly among legal moves."),
+}
+
+
+def agent_list():
+    return [{"name": a, "tokens": INFO[a][0], "it": INFO[a][1], "en": INFO[a][2]} if a in INFO
+            else {"name": a, "tokens": False, "it": "", "en": ""} for a in AGENTS]
+
+
 # ponytail: one global game, single local user; per-session games if ever shared
 state = {"game": None, "seats": None}
 
@@ -16,10 +40,10 @@ state = {"game": None, "seats": None}
 def snapshot():
     g, seats = state["game"], state["seats"]
     if g is None:
-        return {"game": None, "agents": list(AGENTS)}
+        return {"game": None, "agents": agent_list()}
     human = seats.index("human") if "human" in seats else None
     return {
-        "agents": list(AGENTS),
+        "agents": agent_list(),
         "seats": seats,
         "human": human,
         **g.view(human if human is not None else 0),
