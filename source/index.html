@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No Thanks! AI</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 860px; margin: 0 auto; padding: 16px; background: #fff8ef; color: #222; }
+  h1 { color: #e8641b; margin: 0 0 12px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+  .table { display: flex; gap: 24px; align-items: center; margin: 16px 0; }
+  .card { display: inline-block; min-width: 34px; padding: 6px 4px; text-align: center; border: 2px solid #333; border-radius: 6px; background: #fff; font-weight: bold; }
+  .big { position: relative; font-size: 64px; width: 120px; height: 170px; line-height: 120px; padding: 0; background: #ffd34d; border-width: 3px; border-radius: 10px; }
+  .chips { position: absolute; left: 6px; right: 6px; bottom: 6px; display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; line-height: 0; }
+  .chip { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff7a6b, #c41a0b); }
+  .run { display: inline-flex; margin-right: 10px; }
+  .run .card + .card { margin-left: -14px; opacity: .85; }
+  .player { padding: 8px; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 8px; background: #fff; }
+  .turn { border: 2px solid #e8641b; }
+  button { font-size: 16px; padding: 8px 16px; cursor: pointer; }
+  #log { font-size: 13px; color: #555; white-space: pre-line; }
+  .err { color: #b00; }
+</style>
+</head>
+<body>
+<h1>No Thanks!</h1>
+<div class="row" id="setup"></div>
+<div class="row"><button onclick="newGame()">Nuova partita</button> <label><input type="checkbox" id="auto" checked> AI automatiche</label> <label><input type="checkbox" id="showtok" onchange="render()"> Mostra gettoni avversari</label> <button onclick="aiStep()">Mossa AI</button> <span class="err" id="err"></span></div>
+<div id="board"></div>
+<div id="log"></div>
+<script>
+const $ = id => document.getElementById(id);
+let S = null, busy = false;
+
+async function api(path, body) {
+  const r = await fetch(path, body ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)} : {});
+  const j = await r.json();
+  $("err").textContent = j.error || "";
+  if (!j.error) { S = j; render(); }
+  return j;
+}
+
+function setup() {
+  const opts = ["human", ...S.agents];
+  const def = S.seats || ["human", "Euristica", "Euristica", "Euristica"];
+  $("setup").innerHTML = def.map((d, i) =>
+    `<label>Posto ${i + 1} <select id="seat${i}">${opts.map(o => `<option ${o === d ? "selected" : ""}>${o}</option>`).join("")}</select></label>`).join("");
+}
+
+const newGame = () => api("/new", {seats: [0, 1, 2, 3].map(i => $("seat" + i).value)});
+const move = a => api("/move", {action: a});
+const aiStep = () => api("/step", {});
+
+function runs(cards) {
+  const out = [];
+  for (const c of cards) (out.length && out.at(-1).at(-1) === c - 1) ? out.at(-1).push(c) : out.push([c]);
+  return out.map(r => `<span class="run">${r.map(c => `<span class="card">${c}</span>`).join("")}</span>`).join("");
+}
+
+function render() {
+  if (!S.game && !S.seats) return;
+  const name = i => `${S.seats[i]}${i === S.human ? " (tu)" : ""}`;
+  const myTurn = !S.over && S.player === S.human;
+  let h = S.over ? "<h2>Fine round</h2>" :
+    `<div class="table"><span class="card big">${S.card}<span class="chips">${'<span class="chip"></span>'.repeat(S.pot)}</span></span>
+     <div>Gettoni sulla carta: <b>${S.pot}</b><br>Mazzo: ${S.deck_left} carte<br>Turno: <b>${name(S.player)}</b></div>
+     ${myTurn ? `<div><button onclick="move('take')">Prendo</button> ${S.legal.includes("pass") ? `<button onclick="move('pass')">No grazie!</button>` : ""}</div>` : ""}</div>`;
+  h += S.cards.map((c, i) => {
+    const tok = (i === S.human || S.over || $("showtok").checked) ? S.tokens[i] : "?";
+    const sc = S.scores ? ` — <b>punti ${S.scores[i]}</b>` : "";
+    return `<div class="player ${!S.over && i === S.player ? "turn" : ""}">${name(i)} · gettoni ${tok}${sc}<br>${runs(c) || "<i>nessuna carta</i>"}</div>`;
+  }).join("");
+  if (S.scores) {
+    const best = Math.min(...S.scores);
+    h += `<p><b>Vince: ${S.scores.map((s, i) => s === best ? name(i) : null).filter(x => x).join(", ")}</b></p>`;
+  }
+  $("board").innerHTML = h;
+  $("log").textContent = S.log.map(([p, c, pot, a, why]) => `${name(p)}: ${a === "take" ? "prende" : "passa"} ${c} (${pot} gettoni)${why ? " — " + why : ""}`).join("\n");
+}
+
+async function loop() {
+  if (!busy && $("auto").checked && S && S.seats && !S.over && S.player !== S.human) {
+    busy = true;
+    await aiStep();
+    busy = false;
+  }
+  setTimeout(loop, 500);
+}
+
+api("/state").then(() => { setup(); loop(); });
+</script>
+</body>
+</html>
