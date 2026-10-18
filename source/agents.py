@@ -4,6 +4,7 @@ import random
 from cfr import cfr_agent
 from game import Game, score
 from llm import END_HOOKS, LLM_AGENTS
+from mc import mc_agent, search_agent
 from rl import rl_agent
 
 # Calibration knobs for A5: max net cost accepted with plenty / few tokens.
@@ -28,7 +29,7 @@ def rand(view, legal):
     return random.choice(legal), "casuale"
 
 
-AGENTS = {**LLM_AGENTS, "RL": rl_agent, "CFR": cfr_agent, "Euristica": heuristic, "Casuale": rand}
+AGENTS = {**LLM_AGENTS, "RL": rl_agent, "CFR": cfr_agent, "MC": mc_agent, "Ricerca": search_agent, "Euristica": heuristic, "Casuale": rand}
 try:  # A7 only when run from .venv (gymnasium, stable-baselines3) and trained
     from ppo import MODEL_FILE, ppo_agent
     if MODEL_FILE.exists():

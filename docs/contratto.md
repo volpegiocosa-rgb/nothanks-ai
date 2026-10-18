@@ -14,6 +14,8 @@
 | A4 | RL puro | Q-learning self-play, zero token | — |
 | A6 | CFR (`CFR`) | Monte Carlo CFR+ self-play, stesse feature di A4, strategia mista, zero token | — |
 | A7 | PPO (`PPO`) | gymnasium + stable-baselines3 PPO vs avversari misti zero-token (Euristica/RL/CFR/Casuale); unica eccezione stdlib, in `.venv` | — |
+| A8 | Monte Carlo (`MC`) | nessun training: a ogni mossa campiona le carte non viste (determinizzazione) e simula il round con avversari A5/A4/A6, zero token | — |
+| A9 | Ricerca (`Ricerca`) | stile Pluribus: blueprint A6 + ricerca Monte Carlo di A8; avversari simulati come varianti del blueprint (normale, sbilanciato a prendere, a passare), zero token | — |
 | A5 | Euristica (`Euristica`) | regole fisse, baseline | — |
 
 ## Requisiti chiave

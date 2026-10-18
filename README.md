@@ -34,6 +34,8 @@ The log shows each move with the agent's short rationale.
 | `RL` | A4 | Monte Carlo Q-learning by self-play (`output/a4_q.json`) | none |
 | `CFR` | A6 | Monte Carlo CFR+ by self-play, mixed strategy (`output/a6_cfr.json`) | none |
 | `PPO` | A7 | PPO (gymnasium + stable-baselines3) vs mixed zero-token opponents (`output/a7_ppo.zip`), needs `.venv` | none |
+| `MC` | A8 | none: Monte Carlo determinization (samples unseen cards, rollouts vs A5/A4/A6 opponents) at every move | none |
+| `Ricerca` | A9 | none: Pluribus-like search, A6 blueprint for itself, opponents as blueprint variants (plain / biased to take / to pass) | none |
 | `Euristica` | A5 | fixed rule: take if net cost is low | none |
 | `Casuale` | - | random baseline | none |
 
@@ -44,13 +46,14 @@ python3 game.py            # engine self-check
 python3 agents.py          # heuristic beats random
 python3 rl.py 300000       # cold training A4 (continues from output/a4_q.json)
 python3 cfr.py 50000       # training A6 (continues from output/a6_cfr.json)
+python3 mc.py [A9]         # A8 (or A9) check + margins (no training, ~10 min)
 ../.venv/bin/python ppo.py 1000000  # training A7 (from scratch; after A4/A6, used as opponents)
 python3 llm.py             # LLM agents smoke test (real claude -p calls)
 ```
 A2 warm training happens automatically at the end of every round it plays.
 
 ## Layout
-- `source/` code: `game.py` engine, `agents.py` registry + heuristic, `rl.py` A4, `cfr.py` A6, `ppo.py` A7, `llm.py` A1/A2/A3, `server.py` + `index.html` webapp.
+- `source/` code: `game.py` engine, `agents.py` registry + heuristic, `rl.py` A4, `cfr.py` A6, `ppo.py` A7, `mc.py` A8 + A9, `llm.py` A1/A2/A3, `server.py` + `index.html` webapp.
 - `docs/contratto.md` operative contract (requirements, decisions, gates).
 - `output/` trained models and reports.
 - `istruzioni.md`, `mfg5715-rules-en.pdf` original spec and rules.
