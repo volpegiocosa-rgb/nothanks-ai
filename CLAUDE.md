@@ -13,7 +13,7 @@ Read `docs/contratto.md` first (decisions, agents, gates). Spec: `istruzioni.md`
 ## Fixed decisions
 - One single round per game, always (training, tournament, UI).
 - LLM backend: `claude -p` CLI (subscription), see `llm.ask`.
-- Python stdlib + vanilla HTML/JS, no dependencies.
+- Python stdlib + vanilla HTML/JS, no dependencies. Only exception: A7 `ppo.py` (gymnasium, stable-baselines3, torch CPU) in `.venv`, optional import in `agents.py`.
 
 ## Code conventions
 - Agent = `f(view, legal) -> (action, why)`, registered in `AGENTS` (`source/agents.py`).

@@ -1,6 +1,7 @@
 """AI players. Each agent: f(view, legal) -> (action, why), action "take" | "pass"."""
 import random
 
+from cfr import cfr_agent
 from game import Game, score
 from llm import END_HOOKS, LLM_AGENTS
 from rl import rl_agent
@@ -27,7 +28,13 @@ def rand(view, legal):
     return random.choice(legal), "casuale"
 
 
-AGENTS = {**LLM_AGENTS, "RL": rl_agent, "Euristica": heuristic, "Casuale": rand}
+AGENTS = {**LLM_AGENTS, "RL": rl_agent, "CFR": cfr_agent, "Euristica": heuristic, "Casuale": rand}
+try:  # A7 only when run from .venv (gymnasium, stable-baselines3) and trained
+    from ppo import MODEL_FILE, ppo_agent
+    if MODEL_FILE.exists():
+        AGENTS["PPO"] = ppo_agent
+except ImportError:
+    pass
 
 
 def finish(g, seats):

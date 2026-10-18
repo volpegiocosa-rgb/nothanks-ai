@@ -12,6 +12,8 @@
 | A2 | Rinforzo ibrido | Q-values da RL self-play (cold) + lezioni in memoria (warm) nel prompt | Opus |
 | A3 | Strategia esperta (`Esperto`) | LLM, regolamento + tips/strategie | Sonnet (ASM) |
 | A4 | RL puro | Q-learning self-play, zero token | — |
+| A6 | CFR (`CFR`) | Monte Carlo CFR+ self-play, stesse feature di A4, strategia mista, zero token | — |
+| A7 | PPO (`PPO`) | gymnasium + stable-baselines3 PPO vs avversari misti zero-token (Euristica/RL/CFR/Casuale); unica eccezione stdlib, in `.venv` | — |
 | A5 | Euristica (`Euristica`) | regole fisse, baseline | — |
 
 ## Requisiti chiave
