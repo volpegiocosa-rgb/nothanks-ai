@@ -56,4 +56,4 @@ A2 warm training happens automatically at the end of every round it plays.
 - `source/` code: `game.py` engine, `agents.py` registry + heuristic, `rl.py` A4, `cfr.py` A6, `ppo.py` A7, `mc.py` A8 + A9, `llm.py` A1/A2/A3, `server.py` + `index.html` webapp.
 - `docs/contratto.md` operative contract (requirements, decisions, gates).
 - `output/` trained models and reports.
-- `istruzioni.md`, `mfg5715-rules-en.pdf` original spec and rules.
+- `istruzioni.md` original spec. The official rulebook (`mfg5715-rules-en.pdf`) is used locally but not distributed (copyright of the publisher).
