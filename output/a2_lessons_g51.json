@@ -1,0 +1,102 @@
+[
+ {
+  "text": "**Lesson:** Don't take an isolated card for a small pot just because the advisor favors it. Taking 17 for 4 tokens cost 13 net and lost by 2.",
+  "avg": 18.714285714285715,
+  "n": 14
+ },
+ {
+  "text": "**Take a token-rich card one step from your own (like 25 next to 23). The gap card (24) often comes cheap later, turning big pots into free points.**",
+  "avg": 17.541666666666668,
+  "n": 8
+ },
+ {
+  "text": "When a card extends your run, like 13 next to your 14, take it before lower-card collectors can grab it. Farm tokens only on extensions of high runs that nobody else wants.",
+  "avg": 17.305555555555557,
+  "n": 12
+ },
+ {
+  "text": "Taking a high card only once it carries many tokens, then grabbing adjacent cards cheaply, turned 31-34 into one scoring card. Keep extending your runs.",
+  "avg": 17.266666666666666,
+  "n": 15
+ },
+ {
+  "text": "**Take mid-range cards carrying 7+ tokens, like 22 or 26, early. Loaded cards fund new runs. The winner collected 20-26 cheaply, finishing with 32 tokens.**",
+  "avg": 16.80952380952381,
+  "n": 7
+ },
+ {
+  "text": "**Lesson:** Track your token count and never drop below about three. Running out forced you to take an isolated 24, so take mid-value cards with tokens earlier.",
+  "avg": 16.794871794871796,
+  "n": 13
+ },
+ {
+  "text": "**Lesson:** Track your tokens; once below about four, take a loaded card (like 27 with 8 tokens) rather than being forced into 32 with zero tokens left.",
+  "avg": 15.333333333333329,
+  "n": 1
+ },
+ {
+  "text": "**Lesson:** Seed a mid-range run early by taking a card with tokens, then extend it cheaply. Don't take low cards with no tokens on them: the bare 6 and 8 cost 14 points.",
+  "avg": 15.000000000000002,
+  "n": 5
+ },
+ {
+  "text": "**Lesson:** When a pot grows huge (35 with 24 tokens is net 11), take it. Your passes funded the winner's 20-point score; weigh what opponents gain, not just your cost.",
+  "avg": 14.814814814814813,
+  "n": 18
+ },
+ {
+  "text": "**Lesson:** Late in the round, take any card that extends your run at once. Passing 16 with 2 tokens on the last card gave it away and cost you 2 points.",
+  "avg": 14.0,
+  "n": 14
+ },
+ {
+  "text": "**Lesson:** When your tokens run low, take any card whose net cost is about 5 or less, like 14 with 9 tokens, instead of spending your last tokens passing.",
+  "avg": 14.0,
+  "n": 1
+ },
+ {
+  "text": "**Lesson:** Keep a reserve of at least three tokens. When you drop near zero, take the next low or adjacent card that has tokens on it, so you are never forced to take a card.",
+  "avg": 12.666666666666664,
+  "n": 2
+ },
+ {
+  "text": "**Lesson:** Grab cheap low cards (≤7) early, especially adjacent ones. Passing 6 and 7 let a rival build a 6–7 run for almost nothing.",
+  "avg": 12.305555555555555,
+  "n": 12
+ },
+ {
+  "text": "**Take cheap low cards (5, 6, 7) early when tokens are on them. Passing them wastes tokens, and you'll later be forced to absorb costly high cards.**",
+  "avg": 11.0,
+  "n": 1
+ },
+ {
+  "text": "**Lesson:** Take a card next to your run right away. The 28 beside your 27 cost nothing and paid 2 tokens. Passing it, and the 26, let others grab them.",
+  "avg": 10.962962962962962,
+  "n": 9
+ },
+ {
+  "text": "**Take cheap low cards (under 10) early, even isolated ones: they cost little, often grow into runs (6-7-8 won), and save your tokens.**",
+  "avg": 10.833333333333332,
+  "n": 2
+ },
+ {
+  "text": "Once you own a run, pass on cards adjacent to it that opponents avoid, letting tokens accumulate before taking; extending runs is nearly free scoring.",
+  "avg": 10.074074074074076,
+  "n": 9
+ },
+ {
+  "text": "**Let high isolated cards circle until their tokens nearly offset their value, like 34 with 18. Then extend that run cheaply, like 35 for one token.**",
+  "avg": 10.000000000000004,
+  "n": 2
+ },
+ {
+  "text": "**Lesson:** Take a card one step from your run when it carries tokens, like 19 with 7 beside 21. Bridging later lowers your run and banks tokens.",
+  "avg": 8.333333333333336,
+  "n": 1
+ },
+ {
+  "text": "**Lesson:** Anchor a mid-value card cheaply, then let cards next to it collect tokens before taking them. Opponents avoid those cards, so your run grows at a low cost.",
+  "avg": 8.0,
+  "n": 2
+ }
+]

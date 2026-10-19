@@ -15,7 +15,7 @@ from agents import AGENTS
 from game import Game
 
 OUT = Path(__file__).resolve().parent.parent / "output"
-ZERO = [a for a in ("Casuale", "Euristica", "RL", "CFR", "PPO", "MC", "Ricerca") if a in AGENTS]
+ZERO = [a for a in ("Casuale", "Euristica", "RL", "CFR", "PPO", "MC", "Ricerca", "Autodidatta") if a in AGENTS]
 DECKS = 100  # per table; x4 rotations x35 tables = 14000 rounds
 
 

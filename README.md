@@ -7,7 +7,7 @@ Webapp for 4 AI or 3 AI + 1 human.
 ## Requirements
 - Python 3 (stdlib only, no dependencies).
 - `claude` CLI logged in (subscription) for the LLM agents.
-- Only for A7 `PPO`: a venv with gymnasium + stable-baselines3 (torch CPU).
+- Only for A7 `PPO` and A10 `Autodidatta`: a venv with gymnasium + stable-baselines3 (torch CPU).
   ```bash
   python3 -m venv .venv
   .venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu
@@ -35,6 +35,7 @@ The log shows each move with the agent's short rationale.
 | `CFR` | A6 | Monte Carlo CFR+ by self-play, mixed strategy (`output/a6_cfr.json`) | none |
 | `PPO` | A7 | PPO (gymnasium + stable-baselines3) vs mixed zero-token opponents (`output/a7_ppo.zip`), needs `.venv` | none |
 | `MC` | A8 | none: Monte Carlo determinization (samples unseen cards, rollouts vs A5/A4/A6 opponents) at every move | none |
+| `Autodidatta` | A10 | MLP trained on A9's search, then refined by an AlphaZero-like self-play loop; numpy inference + short lookahead (`output/a10.npz`) | none |
 | `Ricerca` | A9 | none: Pluribus-like search, A6 blueprint for itself, opponents as blueprint variants (plain / biased to take / to pass) or A5 | none |
 | `Euristica` | A5 | fixed rule: take if net cost is low | none |
 | `Casuale` | - | random baseline | none |
@@ -47,6 +48,7 @@ python3 agents.py          # heuristic beats random
 python3 rl.py 300000       # cold training A4 (continues from output/a4_q.json)
 python3 cfr.py 50000       # training A6 (continues from output/a6_cfr.json)
 python3 mc.py [A9]         # A8 (or A9) check + margins (no training, ~10 min)
+../.venv/bin/python distill.py gen 1500 && ../.venv/bin/python distill.py train  # A10: ~20 min + 2 min
 ../.venv/bin/python ppo.py 1000000  # training A7 (from scratch; after A4/A6, used as opponents)
 python3 llm.py             # LLM agents smoke test (real claude -p calls)
 ```

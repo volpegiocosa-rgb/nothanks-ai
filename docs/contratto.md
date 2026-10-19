@@ -16,6 +16,7 @@
 | A7 | PPO (`PPO`) | gymnasium + stable-baselines3 PPO vs avversari misti zero-token (Euristica/RL/CFR/Casuale); unica eccezione stdlib, in `.venv` | — |
 | A8 | Monte Carlo (`MC`) | nessun training: a ogni mossa campiona le carte non viste (determinizzazione) e simula il round con avversari A5/A4/A6, zero token | — |
 | A9 | Ricerca (`Ricerca`) | stile Pluribus: blueprint A6 + ricerca Monte Carlo di A8; avversari simulati come varianti del blueprint (normale, sbilanciato a prendere, a passare) o A5, zero token | — |
+| A10 | Autodidatta (`Autodidatta`) | rete MLP (torch per l'addestramento, inferenza numpy) addestrata a imitare la ricerca di A9 su ~180.000 stati e raffinata con un ciclo stile AlphaZero; lookahead breve con la rete in foglia; primo in G5; A11 (Haiku con il consiglio della rete) provato in G5.3 e scartato: −0,06 ±2,60 vs A10 su 133 round, 167 su 300 falliti per formato; zero token, nessuna simulazione in gioco; seconda eccezione stdlib dopo A7. Variante con autoencoder non supervisionato provata e scartata (peggiore) | — |
 | A5 | Euristica (`Euristica`) | regole fisse, baseline | — |
 
 ## Requisiti chiave

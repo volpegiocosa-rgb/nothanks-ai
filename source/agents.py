@@ -36,6 +36,9 @@ try:  # A7 only when run from .venv (gymnasium, stable-baselines3) and trained
         AGENTS["PPO"] = ppo_agent
 except ImportError:
     pass
+from distill import MODEL as A10_MODEL, az_agent  # A10: numpy only at play time (torch only to train)
+if A10_MODEL.exists():
+    AGENTS["Autodidatta"] = az_agent
 
 
 def finish(g, seats):

@@ -43,6 +43,8 @@ Expert strategy:
 
 ASK = "Reply on one line: take or pass, a colon, then your reason in Italian (max 12 words)."
 
+STRICT = False  # tournament_llm sets True: failure raises instead of falling back to take
+
 # ponytail: in-memory stats per agent, persisted only by the G5 report
 STATS = defaultdict(lambda: defaultdict(float))
 
@@ -65,6 +67,11 @@ def describe(view, legal):
 
 def parse(text, legal):
     """'take: reason' -> ("take", "reason"); None if move missing, ambiguous or illegal."""
+    lines = text.strip().splitlines()
+    if len(lines) > 1:  # opus sometimes reasons first and puts the answer on the last line
+        r = parse(lines[-1], legal)
+        if r:
+            return r
     head, _, why = text.strip().partition(":")
     words = {w.strip(".!*\"'`") for w in head.lower().split()}
     hits = [a for a in ("take", "pass") if a in words]
@@ -101,7 +108,11 @@ def llm_agent(name, model, system, extra=lambda view: ""):
             return "take", "obbligato: 0 gettoni"
         sysp = system() if callable(system) else system
         text = ask(name, model, sysp, extra(view) + describe(view, legal))
+        if text is None:  # call failed (limit, timeout): one retry
+            text = ask(name, model, sysp, extra(view) + describe(view, legal))
         action = text and parse(text, legal)
+        if not action and STRICT:  # tournaments must not score a failed call as "take"
+            raise RuntimeError(f"{name}: no valid answer from claude -p")
         if not action:  # invalid or failed answer: count it, fall back to always-legal take
             STATS[name]["invalid"] += 1
             return "take", "risposta non valida, prendo"
@@ -171,6 +182,7 @@ if __name__ == "__main__":
     assert parse("Take: corre con il 5", ["take", "pass"]) == ("take", "corre con il 5")
     assert parse("**pass**", ["take", "pass"]) == ("pass", "")
     assert parse("take or pass: boh", ["take", "pass"]) is None
+    assert parse("It fits their run, they will take it.\n\npass: costa troppo", ["take", "pass"]) == ("pass", "costa troppo")
     assert parse("pass", ["take"]) is None
     v = {"me": 1, "player": 1, "card": 34, "pot": 0, "deck_left": 20, "my_tokens": 11,
          "cards": [[], [5], [], []], "over": False}

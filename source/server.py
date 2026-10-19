@@ -19,6 +19,8 @@ INFO = {
     "CFR": (False, "Counterfactual regret in self-play; gioca una strategia mista (prende con una certa probabilità).",
             "Self-play counterfactual regret; plays a mixed strategy (takes with some probability)."),
     "PPO": (False, "Rete neurale addestrata con PPO contro avversari misti.", "Neural net trained with PPO against mixed opponents."),
+    "Autodidatta": (False, "Rete addestrata a imitare la ricerca di Ricerca e raffinata in self-play stile AlphaZero: nessuna simulazione pesante mentre gioca.",
+                   "Net trained to imitate Ricerca's search, refined by AlphaZero-like self-play: no heavy simulation while playing."),
     "MC": (False, "Simula il round con carte non viste a caso e sceglie l'azione migliore; nessun addestramento.",
            "Simulates the round with random unseen cards and picks the best action; no training."),
     "Ricerca": (False, "Stile Pluribus: strategia CFR di base più ricerca Monte Carlo contro avversari variabili.",
