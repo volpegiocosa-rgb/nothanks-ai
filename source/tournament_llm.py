@@ -6,7 +6,7 @@ or crash resumes without re-spending tokens.
 More rounds reuse the cached ones (k < 30 are identical setups): `tournament_llm.py 100 Regolamento,Esperto`
 writes g6_report.md. G5.3 (Haiku advised by A10, 300 rounds) found no gain over A10 alone and A11 was dropped;
 its cached rounds stay in the cache.
-Run: .venv/bin/python tournament_llm.py [rounds] [agents] [report name]   (needs `claude -p`; Rinforzo runs alone: it edits its lessons file)"""
+Run: .venv/bin/python tournament_llm.py [rounds] [agents, each optionally name:rounds] [report name]   (needs `claude -p`; Rinforzo runs alone: it edits its lessons file)"""
 import json
 import math
 import random
@@ -94,7 +94,9 @@ if __name__ == "__main__":
     have = {(r[0], r[1]) for r in done}
     rounds = int(sys.argv[1]) if sys.argv[1:] and sys.argv[1].isdigit() else ROUNDS
     agents = sys.argv[2].split(",") if len(sys.argv) > 2 else LLM
-    todo = [(n, k) for n in (BASE, *agents) for k in range(rounds) if (n, k) not in have]
+    want = {a.partition(":")[0]: int(a.partition(":")[2] or rounds) for a in agents}  # "Rinforzo:100" = own round count
+    want[BASE] = max([rounds, *want.values()])
+    todo = [(n, k) for n, r in want.items() for k in range(r) if (n, k) not in have]
     if sys.argv[1:] == ["report"]:
         todo = []
     solo = [j for j in todo if j[0] == "Rinforzo"]
@@ -111,7 +113,8 @@ if __name__ == "__main__":
                     continue
                 with lock:
                     done.append(list(r))
-                    CACHE.write_text(json.dumps(done))
+                    CACHE.with_suffix(".tmp").write_text(json.dumps(done))
+                    CACHE.with_suffix(".tmp").replace(CACHE)  # atomic: a kill mid-write cannot corrupt the cache
                     print(f"  {r[0]} k={r[1]} margin {r[4]:+.1f} ({len(done)})", flush=True)
         ts = [threading.Thread(target=drain, args=(it,)) for it in pending]
         [t.start() for t in ts]

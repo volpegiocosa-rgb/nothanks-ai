@@ -1,63 +1,33 @@
 [
  {
-  "text": "Once your central run is secure, don't take isolated low cards like 6 and 8 for a few tokens. Each adds near-face cost. Keep passing while your token supply lasts.",
-  "avg": 32.33333333333333,
-  "n": 2
- },
- {
-  "text": "Before taking a card one gap away from your run (like 26 next to 24), demand tokens covering most of its value. The bridge card may never come.",
-  "avg": 29.88888888888889,
-  "n": 3
- },
- {
-  "text": "**Lesson:** Don't pass on a low card next to your run (11 beside your 12) to farm tokens. Opponents grab cheap low cards immediately, so take it.",
-  "avg": 20.666666666666664,
+  "text": "When a card extends your run and already carries many tokens (29 with 9), take it immediately; overmilking lets opponents grab it and block you.",
+  "avg": 41.666666666666664,
   "n": 1
  },
  {
-  "text": "**Take a card with tokens if it is within two of your run's end. Passing 21 for 4 tokens let 19-20 arrive later, when 21 would have extended the run for free.**",
-  "avg": 20.22222222222222,
+  "text": "Once your central run is secure, don't take isolated low cards like 6 and 8 for a few tokens. Each adds near-face cost. Keep passing while your token supply lasts.",
+  "avg": 15.499999999999996,
   "n": 6
  },
  {
   "text": "**Take a large pot on a card one gap from your run (31 with 17 tokens beside 28-29). A later bridge makes it nearly free; waiting loses it.**",
-  "avg": 15.583333333333332,
-  "n": 12
- },
- {
-  "text": "**Lesson:** Late in the round, take any card that extends your run at once. Passing 16 with 2 tokens on the last card gave it away and cost you 2 points.",
-  "avg": 13.365079365079366,
-  "n": 21
- },
- {
-  "text": "**Lesson:** Grab cheap low cards (≤7) early, especially adjacent ones. Passing 6 and 7 let a rival build a 6–7 run for almost nothing.",
-  "avg": 12.691358024691356,
-  "n": 27
- },
- {
-  "text": "**Lesson:** When a pot grows huge (35 with 24 tokens is net 11), take it. Your passes funded the winner's 20-point score; weigh what opponents gain, not just your cost.",
-  "avg": 11.148148148148147,
-  "n": 36
- },
- {
-  "text": "**Lesson:** Take a card next to your run right away. The 28 beside your 27 cost nothing and paid 2 tokens. Passing it, and the 26, let others grab them.",
-  "avg": 10.433333333333332,
-  "n": 10
- },
- {
-  "text": "**Lesson:** Don't take an isolated card for a small pot just because the advisor favors it. Taking 17 for 4 tokens cost 13 net and lost by 2.",
-  "avg": 10.318840579710146,
-  "n": 23
+  "avg": 12.399999999999999,
+  "n": 20
  },
  {
   "text": "When a card extends your run, like 13 next to your 14, take it before lower-card collectors can grab it. Farm tokens only on extensions of high runs that nobody else wants.",
-  "avg": 10.254901960784316,
-  "n": 17
+  "avg": 12.000000000000002,
+  "n": 18
+ },
+ {
+  "text": "**Lesson:** When a pot grows huge (35 with 24 tokens is net 11), take it. Your passes funded the winner's 20-point score; weigh what opponents gain, not just your cost.",
+  "avg": 11.710526315789473,
+  "n": 38
  },
  {
   "text": "**Lesson:** Track your token count and never drop below about three. Running out forced you to take an isolated 24, so take mid-value cards with tokens earlier.",
-  "avg": 10.133333333333333,
-  "n": 25
+  "avg": 11.346153846153845,
+  "n": 26
  },
  {
   "text": "Once you own a run, pass on cards adjacent to it that opponents avoid, letting tokens accumulate before taking; extending runs is nearly free scoring.",
@@ -65,9 +35,24 @@
   "n": 9
  },
  {
+  "text": "**Lesson:** Grab cheap low cards (≤7) early, especially adjacent ones. Passing 6 and 7 let a rival build a 6–7 run for almost nothing.",
+  "avg": 10.052083333333332,
+  "n": 32
+ },
+ {
   "text": "**Let high isolated cards circle until their tokens nearly offset their value, like 34 with 18. Then extend that run cheaply, like 35 for one token.**",
   "avg": 10.000000000000004,
   "n": 2
+ },
+ {
+  "text": "**Lesson:** Repeated passing on far cards drained me to 3 tokens and forced a 25. Keep at least 5–6 tokens in reserve so you choose your takes.",
+  "avg": 10.0,
+  "n": 1
+ },
+ {
+  "text": "**Lesson:** Don't take an isolated card for a small pot just because the advisor favors it. Taking 17 for 4 tokens cost 13 net and lost by 2.",
+  "avg": 9.972222222222223,
+  "n": 24
  },
  {
   "text": "**Lesson:** When your tokens run low, take any card whose net cost is about 5 or less, like 14 with 9 tokens, instead of spending your last tokens passing.",
@@ -80,9 +65,19 @@
   "n": 27
  },
  {
+  "text": "**Lesson:** Take a card next to your run right away. The 28 beside your 27 cost nothing and paid 2 tokens. Passing it, and the 26, let others grab them.",
+  "avg": 9.666666666666666,
+  "n": 11
+ },
+ {
   "text": "**Lesson:** Seed a mid-range run early by taking a card with tokens, then extend it cheaply. Don't take low cards with no tokens on them: the bare 6 and 8 cost 14 points.",
   "avg": 9.575757575757574,
   "n": 11
+ },
+ {
+  "text": "**Lesson:** Late in the round, take any card that extends your run at once. Passing 16 with 2 tokens on the last card gave it away and cost you 2 points.",
+  "avg": 9.53846153846154,
+  "n": 26
  },
  {
   "text": "Taking a high card only once it carries many tokens, then grabbing adjacent cards cheaply, turned 31-34 into one scoring card. Keep extending your runs.",
@@ -95,8 +90,13 @@
   "n": 4
  },
  {
-  "text": "**Take cheap low cards (under 10) early, even isolated ones: they cost little, often grow into runs (6-7-8 won), and save your tokens.**",
-  "avg": 9.111111111111109,
-  "n": 3
+  "text": "**Take a card with tokens if it is within two of your run's end. Passing 21 for 4 tokens let 19-20 arrive later, when 21 would have extended the run for free.**",
+  "avg": 6.538461538461536,
+  "n": 13
+ },
+ {
+  "text": "Before taking a card one gap away from your run (like 26 next to 24), demand tokens covering most of its value. The bridge card may never come.",
+  "avg": 5.333333333333336,
+  "n": 10
  }
 ]

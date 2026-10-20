@@ -33,3 +33,10 @@
 
 ## Gate
 G1 motore+assert · G2 A5 + webapp umano · G3 A1/A3 · G4 A4 + A2 · G5 torneo + report in `output/`.
+
+## Esiti dei tornei
+- G5 (zero token, 70 tavoli, 28000 round duplicati): 1° Autodidatta (+20,38; senza Casuale +8,76 ±0,27), 2° PPO e 3° Ricerca. Autodidatta batte ogni agente a coppie, Ricerca di +2,1. PPO è secondo solo grazie a Casuale (senza: +0,99).
+- G5.1-G5.3 (agenti LLM a tavoli misti, setup accoppiati, formato risposta `STRICT`): tutti gli LLM battono Euristica di 13-21 punti ma nessuna coppia è separabile (errore ±3-5 a 30-60 round). Rinforzo a 60 round: +9,1 (diff +17,9 ±3,1), nessun guadagno visibile dall'apprendimento persistente.
+- G5.3 (A11 Haiku con il consiglio di A10, 300 round previsti, 133 completati; 167 falliti per formato): diff vs Autodidatta −0,06 ±2,60. Regola fissata in anticipo: tenere Haiku solo con almeno +2,6. Scartato.
+- G6b (classifica unica, formato G5.1, 300 setup accoppiati, diff di margine vs Euristica): Autodidatta +21,52 ±2,05 e Ricerca +20,22 ±2,04 in testa, indistinguibili (−1,30 ±1,80). Dietro di 6-12 punti, nello stesso gruppo: PPO +13,73, RL +11,57, CFR +10,23, MC +8,27 (solo PPO vs MC si separa, 2,6 errori standard). Euristica 0, Casuale −89,69. LLM incompleti per 49 round falliti (`STRICT`, causa non verificata): Rinforzo +17,76 ±2,96 (69 round) non separabile da nessuno; Regolamento +15,68 ±3,66 (82 round) sotto Autodidatta e Ricerca di circa 2,2-2,3 errori standard, non separabile da PPO. Rinforzo e Regolamento non si distinguono tra loro (−0,5 errori standard). Chiuso così per scelta: completare i 49 round non cambierebbe la lettura. Report: `output/g6b_report.md`.
+- Costi reali: calibrazione 30 round = 4% del piano Pro; Regolamento 0,12%/round, Esperto 0,08%, Rinforzo 0,19%.

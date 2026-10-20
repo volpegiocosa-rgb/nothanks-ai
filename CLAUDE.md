@@ -24,4 +24,4 @@ Read `docs/contratto.md` first (decisions, agents, gates). Spec: `istruzioni.md`
 - Shortcuts with a known limit carry a `ponytail:` comment.
 
 ## Gates
-G1 engine · G2 heuristic + webapp · G3 A1/A3 · G4 A4 + A2 · G5 tournament + report in `output/`.
+G1 engine · G2 heuristic + webapp · G3 A1/A3 · G4 A4 + A2 · G5 tournament + report in `output/` · G5.1-G5.3 LLM tournaments (`tournament_llm.py`).
